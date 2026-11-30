@@ -641,5 +641,23 @@ final class FontPack {
         return Map.of("type", "bitmap", "file", texture.contains(":") ? texture : "dialogmenu:" + texture,
             "height", height, "ascent", ascent, "chars", chars);
     }
-    private void writeJson(Path path, Object value) throws IOException { Files.writeString(path, json.toJson(value) + "\n"); }
+    private void writeJson(Path path, Object value) throws IOException {
+        Files.writeString(path, json.toJson(stableJson(json.toJsonTree(value))) + "\n");
+    }
+
+    // 对象字段顺序不影响资源语义；字体 provider 等数组必须保留原顺序。
+    private static com.google.gson.JsonElement stableJson(com.google.gson.JsonElement value) {
+        if (value.isJsonObject()) {
+            var ordered = new com.google.gson.JsonObject();
+            var object = value.getAsJsonObject();
+            object.keySet().stream().sorted().forEach(key -> ordered.add(key, stableJson(object.get(key))));
+            return ordered;
+        }
+        if (value.isJsonArray()) {
+            var ordered = new com.google.gson.JsonArray();
+            value.getAsJsonArray().forEach(element -> ordered.add(stableJson(element)));
+            return ordered;
+        }
+        return value;
+    }
 }

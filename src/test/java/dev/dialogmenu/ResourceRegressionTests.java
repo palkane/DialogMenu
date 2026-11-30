@@ -58,6 +58,7 @@ public final class ResourceRegressionTests {
         Path root = Path.of(System.getProperty("dialogmenu.test.directory"));
         Files.createDirectories(root);
         root = Files.createTempDirectory(root, "run-");
+        ResourceEngineFingerprintTest.run(root);
         checks += AssetLibraryTests.run(root);
         checks += DefaultGlyphTests.run(root);
         checks += InventoryAssetsTests.run(root);

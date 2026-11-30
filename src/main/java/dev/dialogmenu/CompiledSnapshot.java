@@ -35,7 +35,10 @@ final class CompiledSnapshot {
         try {
             Path binary = Path.of(location.toURI());
             ByteArrayOutputStream bytes = new ByteArrayOutputStream();
-            if (Files.isRegularFile(binary)) Files.copy(binary, bytes);
+            if (Files.isRegularFile(binary)) {
+                engine = ResourceEngineFingerprint.of(binary);
+                return;
+            }
             else {
                 for (String name : List.of("CompiledSnapshot.class", "ReloadEngine.class", "FontPack.class",
                     "RgbaImages.class", "RegisteredImages.class", "ImageRegistry.class", "PrimitiveShapes.class",

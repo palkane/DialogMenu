@@ -54,7 +54,9 @@ final class ModelPack {
             bounds.put(entry.getKey(), gson.fromJson(entry.getValue(), double[].class));
         byte[] empty;
         try (var bytes = new ByteArrayOutputStream(); var zip = new ZipOutputStream(bytes)) {
-            zip.putNextEntry(new ZipEntry("assets/dialogmenu_ce/shaders/include/models.glsl"));
+            var entry = new ZipEntry("assets/dialogmenu_ce/shaders/include/models.glsl");
+            entry.setTimeLocal(java.time.LocalDateTime.of(2000, 1, 1, 0, 0));
+            zip.putNextEntry(entry);
             zip.write(("#define MODEL_CE_FACES 0\n"
                 + "vec4 modelCeData(int index) { return vec4(0.0); }\n")
                 .getBytes(StandardCharsets.UTF_8));

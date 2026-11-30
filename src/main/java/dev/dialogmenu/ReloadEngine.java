@@ -380,7 +380,9 @@ final class ReloadEngine implements AutoCloseable {
                 int totalFiles = Math.max(1, files.size()), completedFiles = 0;
                 for (Path path : files) {
                     BuildBudget.checkpoint();
-                    output.putNextEntry(new ZipEntry(exported.relativize(path).toString().replace('\\', '/')));
+                    var entry = new ZipEntry(exported.relativize(path).toString().replace('\\', '/'));
+                    entry.setTimeLocal(java.time.LocalDateTime.of(2000, 1, 1, 0, 0));
+                    output.putNextEntry(entry);
                     Files.copy(path, output);
                     output.closeEntry();
                     completedFiles++;
