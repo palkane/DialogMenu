@@ -7,12 +7,9 @@
 
 ## 许可证
 
-采用 [Apache License 2.0 + Commons Clause 1.0](LICENSE)，两部分须同时遵守：
+DialogMenu 采用 [MIT 许可证](LICENSE)，允许商业使用、修改和分发；软件的副本或实质性部分须保留版权声明和许可声明。
 
-- 允许遵守条款后使用、修改和免费分发；分发时保留许可与归属信息并标明修改。
-- 不授予 Commons Clause 定义的“Sell”权利：收费产品或服务的价值全部或主要来自本插件功能时，不在授权范围内，涵盖符合该定义的托管、咨询和支持服务。
-- 这不是纯 Apache 2.0 授权，不能笼统理解为所有盈利服务器或收费服务都可用。
-- 第三方依赖和资源仍遵守各自条款。完整授权以 `LICENSE` 为准。
+第三方依赖和资源（如 [GNU Unifont](src/main/resources/licenses/unifont-LICENSE.txt)）仍遵守各自的许可证。
 
 ## 环境
 
